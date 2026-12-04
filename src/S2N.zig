@@ -173,12 +173,22 @@ const Impl = struct {
         const impl: *const Impl = @ptrCast(@alignCast(ctx));
         impl.cb.runtime = rt;
 
-        const client = try impl.cb.socket.accept(rt);
+        const client = rt.gpa.create(Socket) catch @panic("OOM");
+        client.* = try impl.cb.socket.accept(rt);
+        errdefer rt.gpa.destroy(client);
         errdefer client.close_blocking();
+
+        switch (try Secsock.snifProtocol(rt, client)) {
+            .http => {
+                log.warn("s2n only supports https", .{});
+                return error.HttpUnsupported;
+            },
+            else => {},
+        }
 
         const new_s2n = try impl.s2n.tlsWithSock(
             rt.gpa,
-            &client,
+            client,
             .server,
         );
         // if we fail, we want to clean this connection up.

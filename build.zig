@@ -1,14 +1,14 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
-const TlsImpl = enum {
+const Tls = enum {
     bearssl,
     s2n_tls,
 };
 
 pub fn build(b: *std.Build) void {
     const tls = b.option(
-        TlsImpl,
+        Tls,
         "tls",
         "Choose between bearssl and s2n_tls implementation",
     ) orelse .bearssl;
@@ -17,7 +17,7 @@ pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{});
 
     const tls_option = b.addOptions();
-    tls_option.addOption(TlsImpl, "tls", tls);
+    tls_option.addOption(Tls, "tls", tls);
 
     const secsock = b.addModule("secsock", .{
         .root_source_file = b.path("src/Secsock.zig"),

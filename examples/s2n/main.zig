@@ -27,15 +27,20 @@ fn echo_frame(rt: *tardy.Runtime, tls: *const Secsock) !void {
     var connected = try tls.accept(rt);
     defer connected.deinit(rt.gpa);
 
-    while (true) {
-        var buf: [1024]u8 = undefined;
-        const count = connected.recv(rt, &buf) catch |e|
-            if (e == error.Closed) break else return e;
+    var buf: [1024]u8 = undefined;
+    const count = connected.recv(rt, &buf) catch |err|
+        switch (err) {
+            error.Closed => return,
+            else => |e| return e,
+        };
 
-        log.info("recv count: {d}", .{count});
-        _ = connected.send(rt, buf[0..count]) catch |e|
-            if (e == error.Closed) break else return e;
-    }
+    log.info("recv count: {d}\ncontent:\n{s}", .{ count, buf[0..count] });
+
+    _ = connected.send(rt, buf[0..count]) catch |err|
+        switch (err) {
+            error.Closed => return,
+            else => |e| return e,
+        };
 }
 
 const log = std.log.scoped(.@"examples/s2n");

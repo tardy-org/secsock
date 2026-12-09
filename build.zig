@@ -53,8 +53,8 @@ pub fn build(b: *std.Build) void {
             const bearssl_h = bearssl.module("bearssl.h");
             secsock.addImport("bearssl.h", bearssl_h);
 
-            const builder = bearssl.builder;
-            const bearssl_check_step = &builder.top_level_steps.get(
+            const package = bearssl.package;
+            const bearssl_check_step = &package.top_level_steps.get(
                 "check",
             ).?.step;
             check.dependOn(bearssl_check_step);
@@ -71,8 +71,8 @@ pub fn build(b: *std.Build) void {
             const s2n_h = s2n_tls.module("s2n.h");
             secsock.addImport("s2n.h", s2n_h);
 
-            const builder = s2n_tls.builder;
-            const s2n_check_step = &builder.top_level_steps.get(
+            const package = s2n_tls.package;
+            const s2n_check_step = &package.top_level_steps.get(
                 "check",
             ).?.step;
             check.dependOn(s2n_check_step);

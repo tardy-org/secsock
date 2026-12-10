@@ -9,13 +9,13 @@
             .hash = "tardy-0.3.3-69wrgv4SBgDuShydKmQZBGzQORJA8VUJTfaBH5ADz1jF",
         },
         .bearssl = .{
-            .url = "git+https://github.com/tardy-org/bearssl-zig?ref=main#4b3e60ebe99fbf2bd1a38ebbd9e0d7369b7966ea",
-            .hash = "bearssl-0.6.0-Shew4IhfAAAniElGD7Q6ssfo9jXl3XvnaA7T2adv6nhy",
+            .url = "git+https://github.com/tardy-org/bearssl-zig?ref=main#c211146499873294ab41cebbf4009094208f8b26",
+            .hash = "bearssl-0.6.0-Shew4OOEAwBEfJ25XRhWK-on0UuuW5oL87pXg16ndO6X",
             .lazy = true,
         },
         .s2n_tls = .{
-            .url = "git+https://github.com/tardy-org/s2n-tls-zig?ref=main#8e1e1d5dc0deede5231ba43f9ae3a8113b8bb267",
-            .hash = "s2n_tls-1.7.3-n2nk3G4vAADV8iVb2EtQOqHvvPA4NpBMAeXModzTBxRh",
+            .url = "git+https://github.com/tardy-org/s2n-tls-zig?ref=main#08ea93acd538ad0ba9c1456354919d25ed2118d5",
+            .hash = "s2n_tls-1.7.3-n2nk3EaCAgAYNXl1g6quzF5C81Rb_CnYsETuCCZii6YB",
             .lazy = true,
         },
     },

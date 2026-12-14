@@ -96,7 +96,7 @@ const Impl = struct {
 
     fn recv(ct: *const anyopaque, rt: *Runtime, buf: []u8) !usize {
         const impl: *const Impl = @ptrCast(@alignCast(ct));
-        return try impl.socket.recv(rt, buf);
+        return try impl.socket.recv(rt, buf, 0);
     }
 
     fn send(ct: *const anyopaque, rt: *Runtime, buf: []const u8) !usize {

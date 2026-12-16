@@ -18,7 +18,7 @@ zig fetch --save 'git+https://github.com/tardy-org/secsock?ref=main#commit_hash'
 
 **Else**
 
-Latest Release: `0.1.4` which uses [tardy](https://github.com/tardy-org/tardy) `v0.3.3` and Zig `0.17.1`
+Latest Release: `0.1.4` which uses [tardy](https://github.com/tardy-org/tardy) `v0.3.4` and Zig `0.17.1`
 ```elvish
 zig fetch --save 'git+https://github.com/tardy-org/secsock#v0.1.4'
 ```

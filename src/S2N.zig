@@ -91,6 +91,11 @@ pub fn tls(
     errdefer gpa.destroy(socket);
     errdefer socket.close_blocking();
 
+    log.info(
+        "🚀 Starting server => tcp: 'secure:s2n_tls' with address: (https://{[host]s}:{[port]d})",
+        .{ .host = config.host, .port = config.port },
+    );
+
     try socket.bind();
     try socket.listen(config.backlog);
 

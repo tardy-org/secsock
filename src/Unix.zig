@@ -14,9 +14,15 @@ pub fn unix(
     debug.assert(mem.endsWith(u8, path, ".sock"));
 
     const socket = try gpa.create(Socket);
+    // TODO: support unnamed and abstract (man 7 unix)
     socket.* = try .init(.{ .unix = path });
     errdefer gpa.destroy(socket);
     errdefer socket.close_blocking();
+
+    log.info(
+        "🚀 Starting server => tcp: 'unix:path' with address: ({[path]s})",
+        .{ .path = path },
+    );
 
     try socket.bind();
     try socket.listen(4096);

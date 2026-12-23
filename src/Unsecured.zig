@@ -12,6 +12,11 @@ pub fn tcp(
     errdefer gpa.destroy(socket);
     errdefer socket.close_blocking();
 
+    log.info(
+        "🚀 Starting server => tcp: 'unsecure' with address: (http://{[host]s}:{[port]d})",
+        .{ .host = config.host, .port = config.port },
+    );
+
     try socket.bind();
     try socket.listen(config.backlog);
 

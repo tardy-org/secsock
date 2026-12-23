@@ -245,6 +245,11 @@ pub fn tls(bearssl: *BearSSL, gpa: mem.Allocator, config: Socket.Config) !Secsoc
     errdefer gpa.destroy(socket);
     errdefer socket.close_blocking();
 
+    log.info(
+        "🚀 Starting server => tcp: 'secure:BearSSL' with address: (https://{[host]s}:{[port]d})",
+        .{ .host = config.host, .port = config.port },
+    );
+
     try socket.bind();
     try socket.listen(config.backlog);
 
@@ -334,6 +339,8 @@ pub const PrivateKey = union(enum) {
     rsa: h.br_rsa_private_key,
     ec: h.br_ec_private_key,
 };
+
+const log = std.log.scoped(.BearSSL);
 
 const std = @import("std");
 const mem = std.mem;

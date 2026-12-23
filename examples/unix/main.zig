@@ -13,9 +13,6 @@ pub fn main(init: std.process.Init) !void {
     );
     defer unix.deinit(init.gpa);
 
-    const info = unix.info();
-    log.info("tcp: '{t}', address: ({s})", .{ info.name, info.address });
-
     var td: Tardy = try .init(init.gpa, init.io, .{
         .threading = .single,
     });

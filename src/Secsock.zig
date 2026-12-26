@@ -28,7 +28,22 @@ pub fn send(tls: *Secsock, rt: *Runtime, buffer: []const u8) !usize {
     return try tls.vtable.send(tls.impl, rt, buffer);
 }
 
-pub fn send_all(tls: *Secsock, rt: *Runtime, buffer: []const u8) !usize {
+pub fn recvAll(tls: *Secsock, rt: *Runtime, buffer: []u8) !usize {
+    var count: usize = 0;
+    defer debug.assert(count == buffer.len);
+
+    while (count < buffer.len) {
+        count += tls.recv(rt, buffer[count..]) catch |err|
+            switch (err) {
+                error.Closed => return count,
+                else => |e| return e,
+            };
+    }
+
+    return count;
+}
+
+pub fn sendAll(tls: *Secsock, rt: *Runtime, buffer: []const u8) !usize {
     var count: usize = 0;
     defer debug.assert(count == buffer.len);
 

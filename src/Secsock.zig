@@ -28,9 +28,9 @@ pub fn send(tls: *Secsock, rt: *Runtime, buffer: []const u8) !usize {
     return try tls.vtable.send(tls.impl, rt, buffer);
 }
 
+/// On partial recv .ie `error.Closed`, `count` <= `buffer.len`
 pub fn recvAll(tls: *Secsock, rt: *Runtime, buffer: []u8) !usize {
     var count: usize = 0;
-    defer debug.assert(count == buffer.len);
 
     while (count < buffer.len) {
         count += tls.recv(rt, buffer[count..]) catch |err|
@@ -40,12 +40,13 @@ pub fn recvAll(tls: *Secsock, rt: *Runtime, buffer: []u8) !usize {
             };
     }
 
+    debug.assert(count == buffer.len);
     return count;
 }
 
+/// On partial send .ie `error.Closed`, `count` <= `buffer.len`
 pub fn sendAll(tls: *Secsock, rt: *Runtime, buffer: []const u8) !usize {
     var count: usize = 0;
-    defer debug.assert(count == buffer.len);
 
     while (count < buffer.len) {
         count += tls.send(rt, buffer[count..]) catch |err|
@@ -55,6 +56,7 @@ pub fn sendAll(tls: *Secsock, rt: *Runtime, buffer: []const u8) !usize {
             };
     }
 
+    debug.assert(count == buffer.len);
     return count;
 }
 

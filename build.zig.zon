@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .tardy = .{
-            .url = "git+https://github.com/tardy-org/tardy#01f85950bcfb44ac2d5a1521d6dd999deeb2bb9b",
-            .hash = "tardy-0.3.3-69wrgnkTBgCmR2aV19iClNiCi1puqs-Nm_oT9V1AvYHs",
+            .url = "git+https://github.com/tardy-org/tardy#55cc398b2c0733edef231cec0d703eeff8eb6552",
+            .hash = "tardy-0.3.3-69wrghYUBgCNoTlHfCTVlv-5hGaGUEbNDiUb2-JaBCIr",
         },
         .bearssl = .{
             .url = "git+https://github.com/tardy-org/bearssl-zig?ref=main#c211146499873294ab41cebbf4009094208f8b26",
